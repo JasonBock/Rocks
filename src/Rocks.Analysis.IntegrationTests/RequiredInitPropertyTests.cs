@@ -2,6 +2,17 @@
 
 namespace Rocks.Analysis.IntegrationTests.RequiredInitPropertyTestTypes;
 
+public class BaseRequired
+{
+	public required string Owner { get; set; }
+}
+
+public class DerivedRequired
+	: BaseRequired
+{
+	public virtual void Foo() { }
+}
+
 public class Requireds
 {
 	public virtual void Foo() { }
@@ -26,6 +37,33 @@ public class Inits
 
 internal static class RequiredInitPropertyTests
 {
+	[Test]
+	public static void InitPropertiesFromInheritanceHierarchyWithCreate()
+	{
+		using var context = new RockContext();
+		var expectations = context.Create<DerivedRequiredCreateExpectations>();
+		expectations.Setups.Foo();
+
+		const string OwnerExpected = "Data";
+		var mock = expectations.Instance(
+			new() { Owner = OwnerExpected });
+		mock.Foo();
+
+		Assert.That(mock.Owner, Is.EqualTo(OwnerExpected));
+	}
+
+	[Test]
+	public static void InitPropertiesFromInheritanceHierarchyWithMake()
+	{
+		var expectations = new DerivedRequiredMakeExpectations();
+
+		const string OwnerExpected = "Data";
+		var mock = expectations.Instance(
+			new() { Owner = OwnerExpected });
+
+		Assert.That(mock.Owner, Is.EqualTo(OwnerExpected));
+	}
+
 	[Test]
 	public static void InitPropertiesWithCreate()
 	{

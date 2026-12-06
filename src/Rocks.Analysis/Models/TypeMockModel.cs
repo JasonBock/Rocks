@@ -60,10 +60,20 @@ internal sealed record TypeMockModel
 			[.. shims.Select(_ => MockModel.Create(node, _, null, modelContext, BuildType.Create, codeVisibility, false).Information!.Type)] :
 			[];
 
-		this.ConstructorProperties = [..type.GetMembers().OfType<IPropertySymbol>()
-			.Where(_ => (_.IsRequired || _.GetAccessors() == PropertyAccessor.Init || _.GetAccessors() == PropertyAccessor.GetAndInit) &&
-				_.CanBeSeenByContainingAssembly(compilation.Assembly, compilation))
-			.Select(_ => new ConstructorPropertyModel(_, modelContext))];
+		var constructorProperties = new HashSet<IPropertySymbol>();
+
+		foreach (var hierarachyType in type.GetInheritanceHierarchy())
+		{
+			constructorProperties.AddRange(
+				[
+					..hierarachyType.GetMembers().OfType<IPropertySymbol>()
+					.Where(property => 
+						(property.IsRequired || property.GetAccessors() == PropertyAccessor.Init || property.GetAccessors() == PropertyAccessor.GetAndInit) &&
+						property.CanBeSeenByContainingAssembly(compilation.Assembly, compilation))
+				]);
+		}
+
+		this.ConstructorProperties = [..constructorProperties.Select(property => new ConstructorPropertyModel(property, modelContext))];
 
 		this.ExpectationsPropertyName = this.GetExpectationsPropertyName();
 		this.Projections = this.GetProjections();

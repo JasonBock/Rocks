@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [11.1.0] - Not Yet Released
+
+### Fixed
+
+- Required properties in the inheritance hierarchy are now generated correctly in the mock type (issue [#444](https://github.com/JasonBock/Rocks/issues/444))
+
 ## [11.0.0] - 2026-11-22
 
 ### Changed
