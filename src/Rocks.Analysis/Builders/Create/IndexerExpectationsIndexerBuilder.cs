@@ -58,7 +58,7 @@ internal static class IndexerExpectationsIndexerBuilder
 				var parameterValues = string.Join(", ", propertyGetMethod.Parameters.Select(
 					parameter => parameter.HasExplicitDefaultValue || parameter.IsParams ?
 						parameter.Type.IsRefLikeType ?
-							$"@{parameter.Name}" :
+							$"new global::Rocks.RefStructArgument<{parameter.Type.FullyQualifiedName}>()" :
 							$"global::Rocks.Arg.Is(@{parameter.Name})" :
 						$"@{parameter.Name}"));
 				return new(instanceParameters, parameterValues);
@@ -90,14 +90,7 @@ internal static class IndexerExpectationsIndexerBuilder
 
 				foreach (var parameter in propertyGetMethod.Parameters)
 				{
-					if (parameter.HasExplicitDefaultValue && property.RequiresExplicitInterfaceImplementation == RequiresExplicitInterfaceImplementation.No)
-					{
-						writer.WriteLine($"@{handlerNamingContext[parameter.Name]} = this.@{parameter.Name}.Transform({parameter.ExplicitDefaultValue}),");
-					}
-					else
-					{
-						writer.WriteLine($"@{handlerNamingContext[parameter.Name]} = this.@{parameter.Name},");
-					}
+					writer.WriteLine($"@{handlerNamingContext[parameter.Name]} = this.@{parameter.Name},");
 				}
 
 				writer.Indent--;
@@ -168,7 +161,7 @@ internal static class IndexerExpectationsIndexerBuilder
 				var parameterValues = string.Join(", ", propertySetMethod.Parameters.Take(propertySetMethod.Parameters.Length - 1).Select(
 					parameter => parameter.HasExplicitDefaultValue || parameter.IsParams ?
 						parameter.Type.IsRefLikeType ?
-							$"@{parameter.Name}" :
+							$"new global::Rocks.RefStructArgument<{parameter.Type.FullyQualifiedName}>()" :
 							$"global::Rocks.Arg.Is(@{parameter.Name})" :
 						$"@{parameter.Name}"));
 				return new(instanceParameters, parameterValues);
@@ -213,14 +206,7 @@ internal static class IndexerExpectationsIndexerBuilder
 				{
 					var parameter = propertySetMethod.Parameters[i];
 
-					if (parameter.HasExplicitDefaultValue && property.RequiresExplicitInterfaceImplementation == RequiresExplicitInterfaceImplementation.No)
-					{
-						writer.WriteLine($"@{handlerNamingContext[parameter.Name]} = this.@{parameter.Name}.Transform({parameter.ExplicitDefaultValue}),");
-					}
-					else
-					{
-						writer.WriteLine($"@{handlerNamingContext[parameter.Name]} = this.@{parameter.Name},");
-					}
+					writer.WriteLine($"@{handlerNamingContext[parameter.Name]} = this.@{parameter.Name},");
 				}
 
 				writer.WriteLine($"@value = @value,");

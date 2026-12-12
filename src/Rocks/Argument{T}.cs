@@ -61,24 +61,21 @@ public sealed class Argument<T>
 	/// Determines if the given value matches the expectation.
 	/// </summary>
 	/// <param name="value">The value to test.</param>
+	/// <param name="defaultValue">The default value of the parameter if it has one.</param>
 	/// <returns><see langword="true" /> if validation is successful; otherwise, <see langword="false" />.</returns>
 	/// <exception cref="NotSupportedException"></exception>
 	/// <exception cref="InvalidEnumArgumentException"></exception>
-	public bool IsValid(T value) =>
+	/// <remarks>
+	/// <paramref name="defaultValue"/> only has meaning if <see cref="Argument{T}"/> was created with
+	/// <see cref="validation"/> set to <see cref="ValidationState.DefaultValue"/>.
+	/// </remarks>
+	public bool IsValid(T value, T defaultValue = default!) =>
 		this.validation switch
 		{
 			ValidationState.None => true,
 			ValidationState.Value => ObjectEquality.AreEqual(value, this.value),
 			ValidationState.Evaluation => this.evaluation!(value),
-			ValidationState.DefaultValue => throw new NotSupportedException("Cannot validate an argument value in the DefaultValue state."),
+			ValidationState.DefaultValue => ObjectEquality.AreEqual(value, defaultValue),
 			_ => throw new InvalidEnumArgumentException($"Invalid value for validation: {this.validation}")
 		};
-
-	/// <summary>
-	/// Transforms a default value into an <see cref="Argument{T}"/> instance.
-	/// </summary>
-	/// <param name="value">The value to transform.</param>
-	/// <returns>A <see cref="Argument{T}"/> instance.</returns>
-	public Argument<T> Transform(T value) =>
-		this.validation == ValidationState.DefaultValue ? new Argument<T>(value) : this;
 }

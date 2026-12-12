@@ -14,6 +14,7 @@ public sealed class RefStructArgument<T>
 	: Argument
 	where T : allows ref struct
 {
+	private readonly Func<T, T, bool>? defaultValueEvaluation;
 	private readonly Predicate<T>? evaluation;
 	private readonly ValidationState validation;
 
@@ -27,21 +28,38 @@ public sealed class RefStructArgument<T>
 	/// Creates a new <see cref="RefStructArgument{T}"/> with an evaluation delegate.
 	/// </summary>
 	/// <param name="evaluation">A delegate to use for value evaluation.</param>
-	public RefStructArgument(Predicate<T> @evaluation) =>
+	public RefStructArgument(Predicate<T> evaluation) =>
 		(this.evaluation, this.validation) =
-			(@evaluation, ValidationState.Evaluation);
+			(evaluation, ValidationState.Evaluation);
+
+	/// <summary>
+	/// Creates a new <see cref="RefStructArgument{T}"/> with a default value evaluation delegate.
+	/// </summary>
+	/// <param name="defaultValueEvaluation">A delegate to use for value evaluation.</param>
+	/// <remarks>
+	/// This puts the <see cref="RefStructArgument{T}"/> instance into the 
+	/// <see cref="ValidationState.DefaultValue"/> state. It is up to the user to provide
+	/// an equality implementation in <paramref name="defaultValueEvaluation"/>.
+	/// </remarks>
+	public RefStructArgument(Func<T, T, bool> defaultValueEvaluation) =>
+		(this.defaultValueEvaluation, this.validation) =
+			(@defaultValueEvaluation, ValidationState.DefaultValue);
 
 	/// <summary>
 	/// Validates a given <typeparamref name="T"/> value.
 	/// </summary>
 	/// <param name="value">The value to validate.</param>
+	/// <param name="defaultValue">The default value of the parameter if it has one.</param>
 	/// <returns><see langword="true" /> if <paramref name="value"/> is valid, otherwise, <see langword="false" />.</returns>
 	/// <exception cref="NotSupportedException">The current <see cref="ValidationState"/> value is not valid.</exception>
-	public bool IsValid(T @value) =>
+	/// <paramref name="defaultValue"/> only has meaning if <see cref="RefStructArgument{T}"/> was created with
+	/// <see cref="validation"/> set to <see cref="ValidationState.DefaultValue"/>.
+	public bool IsValid(T value, T defaultValue = default!) =>
 		this.validation switch
 		{
 			ValidationState.None => true,
-			ValidationState.Evaluation => this.evaluation!(@value),
+			ValidationState.Evaluation => this.evaluation!(value),
+			ValidationState.DefaultValue => this.defaultValueEvaluation!(value, defaultValue),
 			_ => throw new NotSupportedException("Invalid validation state."),
 		};
 }

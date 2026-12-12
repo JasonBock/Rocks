@@ -27,8 +27,36 @@ public interface IHaveScoped
 	Span<int> Foo(scoped Span<int> values);
 }
 
+public interface IUseDefaultTest
+{
+	void Foo(Test test = default);
+}
+
+public ref struct Test
+{
+	public int Value { get; set; }
+}
+
 internal static class RefStructTests
 {
+	[Test]
+	public static void CreateDefault()
+	{
+		using var context = new RockContext();
+		var expectations = context.Create<IUseDefaultTestCreateExpectations>();
+		expectations.Setups.Foo(new RefStructArgument<Test>((value, defaultValue) => value.Value == defaultValue.Value));
+
+		var mock = expectations.Instance();
+		mock.Foo();
+	}
+
+	[Test]
+	public static void MakeDefault()
+	{
+		var mock = new IUseDefaultTestMakeExpectations().Instance();
+		mock.Foo();
+	}
+
 	[Test]
 	public static void CreateScoped()
 	{

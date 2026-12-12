@@ -105,6 +105,7 @@
 [assembly: Rocks.Rock(typeof(Rocks.Analysis.IntegrationTests.RefStructTestTypes.IHaveScoped), Rocks.BuildType.Create | Rocks.BuildType.Make)]
 [assembly: Rocks.Rock(typeof(Rocks.Analysis.IntegrationTests.RefStructTestTypes.IHaveSpan), Rocks.BuildType.Create | Rocks.BuildType.Make)]
 [assembly: Rocks.Rock(typeof(Rocks.Analysis.IntegrationTests.RefStructTestTypes.IReturnSpan), Rocks.BuildType.Create | Rocks.BuildType.Make)]
+[assembly: Rocks.Rock(typeof(Rocks.Analysis.IntegrationTests.RefStructTestTypes.IUseDefaultTest), Rocks.BuildType.Create | Rocks.BuildType.Make)]
 [assembly: Rocks.Rock(typeof(Rocks.Analysis.IntegrationTests.RequiredInitPropertyTestTypes.Inits), Rocks.BuildType.Create | Rocks.BuildType.Make)]
 [assembly: Rocks.Rock(typeof(Rocks.Analysis.IntegrationTests.RequiredInitPropertyTestTypes.Requireds), Rocks.BuildType.Create | Rocks.BuildType.Make)]
 [assembly: Rocks.Rock(typeof(Rocks.Analysis.IntegrationTests.VerificationTestTypes.IData), Rocks.BuildType.Create | Rocks.BuildType.Make)]

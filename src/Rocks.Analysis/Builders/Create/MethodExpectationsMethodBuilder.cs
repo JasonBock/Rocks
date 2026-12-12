@@ -83,7 +83,7 @@ internal static class MethodExpectationsMethodBuilder
 					parameter =>
 						parameter.HasExplicitDefaultValue || parameter.IsParams ?
 							parameter.Type.IsRefLikeType ?
-								$"@{parameter.Name}" :
+								$"new global::Rocks.RefStructArgument<{parameter.Type.FullyQualifiedName}>()" :
 								$"global::Rocks.Arg.Is(@{parameter.Name})" :
 							$"@{parameter.Name}"));
 
@@ -166,11 +166,7 @@ internal static class MethodExpectationsMethodBuilder
 		IndentedTextWriter writer, MethodModel method, TypeArgumentsNamingContext typeArgumentsNamingContext,
 		VariablesNamingContext handlerNamingContext, ParameterModel parameter)
 	{
-		if (parameter.HasExplicitDefaultValue && method.RequiresExplicitInterfaceImplementation == RequiresExplicitInterfaceImplementation.No)
-		{
-			writer.WriteLine($"@{handlerNamingContext[parameter.Name]} = @{parameter.Name}.Transform({parameter.ExplicitDefaultValue}),");
-		}
-		else if (parameter.RefKind == RefKind.Out)
+		if (parameter.RefKind == RefKind.Out)
 		{
 			if (parameter.Type.IsRefLikeType)
 			{
