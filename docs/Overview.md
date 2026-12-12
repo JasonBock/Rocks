@@ -707,6 +707,32 @@ expectations.Verify();
 Assert.That(value, Is.EqualTo(returnValue));
 ```
 
+If the parameter type is a `ref struct`, there is a way to validate if the parameter value is the same as the default value, but it takes a bit of work for you to do. There is no generalized way to determine if two `ref struct` values are equal, so you need to do that yourself. The way to handle this is to use `RefStructArgument`'s constructor that takes a `Func<T, T, bool>`:
+
+```c#
+[assembly: Rock(typeof(IUseDefaultTest), BuildType.Create)]
+
+using var context = new RockContext();
+var expectations = context.Create<IUseDefaultTestCreateExpectations>();
+expectations.Setups.Foo(
+  new RefStructArgument<Test>((value, defaultValue) => value.Value == defaultValue.Value));
+
+var mock = expectations.Instance();
+mock.Foo();
+
+public ref struct Test
+{
+	public int Value { get; set; }
+}
+
+public interface IUseDefaultTest
+{
+	void Foo(Test test = default);
+}
+```
+
+Rocks will pass in the default value as the 2nd parameter. It's up to you to determine how a `ref struct` type is considered "equal", but at least you have the option to do so.
+
 ### Handling Asynchronous Code
 
 If your mock returns a `Task`, `Task<T>`, `ValueTask`, or a `ValueTask<T>`, or you're using that returned value with `async/await`, you can create mocks that will allow you to test it:

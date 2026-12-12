@@ -328,7 +328,7 @@ public static class ParamsGeneratorTests
 						
 						var @handler = new global::IParamsMethodsCreateExpectations.Handler0
 						{
-							@value = @value.Transform(3),
+							@value = @value,
 							@args = @args,
 						};
 						
@@ -341,7 +341,7 @@ public static class ParamsGeneratorTests
 					/// Sets an expectation for <see cref="global::IParamsMethods.Do(global::System.Int32,global::System.ReadOnlySpan{global::System.String})"/>.
 					/// </summary>
 					internal global::IParamsMethodsCreateExpectations.Adornments.DoAdornments1DD24516 Do([global::System.Runtime.InteropServices.Optional, global::System.Runtime.InteropServices.DefaultParameterValue(3)] int @value, global::Rocks.RefStructArgument<global::System.ReadOnlySpan<string>> @args) =>
-						this.Do(global::Rocks.Arg.Is(@value), @args);
+						this.Do(global::Rocks.Arg.Is(@value), new global::Rocks.RefStructArgument<global::System.ReadOnlySpan<string>>());
 				}
 				
 				internal global::IParamsMethodsCreateExpectations.SetupsExpectations Setups => this.setups;
@@ -393,7 +393,7 @@ public static class ParamsGeneratorTests
 							
 							foreach (var @handler in global::System.Runtime.InteropServices.CollectionsMarshal.AsSpan(this.Expectations.handlers0))
 							{
-								if (@handler.@value.IsValid(@value!) &&
+								if (@handler.@value.IsValid(@value!, 3) &&
 									@handler.@args.IsValid(@args!))
 								{
 									@foundMatch = true;
@@ -615,7 +615,7 @@ public static class ParamsGeneratorTests
 						
 							var @handler = new global::IParamsMethodsCreateExpectations.Handler0
 							{
-								@content = this.@content.Transform(3),
+								@content = this.@content,
 								@args = this.@args,
 							};
 							
@@ -634,7 +634,7 @@ public static class ParamsGeneratorTests
 							
 							var @handler = new global::IParamsMethodsCreateExpectations.Handler1
 							{
-								@content = this.@content.Transform(3),
+								@content = this.@content,
 								@args = this.@args,
 								@value = @value,
 							};
@@ -651,7 +651,7 @@ public static class ParamsGeneratorTests
 					
 					internal global::IParamsMethodsCreateExpectations.SetupsExpectations.Indexer0Expectations this[global::Rocks.Argument<int> @content, global::Rocks.RefStructArgument<global::System.ReadOnlySpan<string>> @args] => new(this.parent, @content, @args);
 					
-					internal global::IParamsMethodsCreateExpectations.SetupsExpectations.Indexer0Expectations this[[global::System.Runtime.InteropServices.Optional, global::System.Runtime.InteropServices.DefaultParameterValue(3)] int @content, global::Rocks.RefStructArgument<global::System.ReadOnlySpan<string>> @args] => new(this.parent, global::Rocks.Arg.Is(@content), @args);
+					internal global::IParamsMethodsCreateExpectations.SetupsExpectations.Indexer0Expectations this[[global::System.Runtime.InteropServices.Optional, global::System.Runtime.InteropServices.DefaultParameterValue(3)] int @content, global::Rocks.RefStructArgument<global::System.ReadOnlySpan<string>> @args] => new(this.parent, global::Rocks.Arg.Is(@content), new global::Rocks.RefStructArgument<global::System.ReadOnlySpan<string>>());
 					
 				}
 				
@@ -714,7 +714,7 @@ public static class ParamsGeneratorTests
 							{
 								foreach (var @handler in this.Expectations.handlers0)
 								{
-									if (@handler.@content.IsValid(@content!) &&
+									if (@handler.@content.IsValid(@content!, 3) &&
 										@handler.@args.IsValid(@args!))
 									{
 										@handler.CallCount++;
@@ -759,7 +759,7 @@ public static class ParamsGeneratorTests
 							{
 								foreach (var @handler in this.Expectations.handlers1)
 								{
-									if (@handler.@content.IsValid(@content!) &&
+									if (@handler.@content.IsValid(@content!, 3) &&
 										@handler.@args.IsValid(@args!) &&
 										@handler.@value.IsValid(@value!))
 									{
@@ -982,7 +982,7 @@ public static class ParamsGeneratorTests
 						
 						var @handler = new global::IParamsMethodsCreateExpectations.Handler0
 						{
-							@value = @value.Transform(3),
+							@value = @value,
 							@args = @args,
 						};
 						
@@ -995,7 +995,7 @@ public static class ParamsGeneratorTests
 					/// Sets an expectation for <see cref="global::IParamsMethods.Do(global::System.Int32,global::System.ReadOnlySpan{global::System.String})"/>.
 					/// </summary>
 					internal global::IParamsMethodsCreateExpectations.Adornments.DoAdornments1DD24516 Do([global::System.Runtime.InteropServices.Optional, global::System.Runtime.InteropServices.DefaultParameterValue(3)] int @value, global::Rocks.RefStructArgument<global::System.ReadOnlySpan<string>> @args) =>
-						this.Do(global::Rocks.Arg.Is(@value), @args);
+						this.Do(global::Rocks.Arg.Is(@value), new global::Rocks.RefStructArgument<global::System.ReadOnlySpan<string>>());
 				}
 				
 				internal global::IParamsMethodsCreateExpectations.SetupsExpectations Setups => this.setups;
@@ -1047,7 +1047,7 @@ public static class ParamsGeneratorTests
 							
 							foreach (var @handler in global::System.Runtime.InteropServices.CollectionsMarshal.AsSpan(this.Expectations.handlers0))
 							{
-								if (@handler.@value.IsValid(@value!) &&
+								if (@handler.@value.IsValid(@value!, 3) &&
 									@handler.@args.IsValid(@args!))
 								{
 									@foundMatch = true;
@@ -1270,7 +1270,7 @@ public static class ParamsGeneratorTests
 						
 							var @handler = new global::IParamsMethodsCreateExpectations.Handler0
 							{
-								@content = this.@content.Transform(3),
+								@content = this.@content,
 								@args = this.@args,
 							};
 							
@@ -1289,7 +1289,7 @@ public static class ParamsGeneratorTests
 							
 							var @handler = new global::IParamsMethodsCreateExpectations.Handler1
 							{
-								@content = this.@content.Transform(3),
+								@content = this.@content,
 								@args = this.@args,
 								@value = @value,
 							};
@@ -1306,7 +1306,7 @@ public static class ParamsGeneratorTests
 					
 					internal global::IParamsMethodsCreateExpectations.SetupsExpectations.Indexer0Expectations this[global::Rocks.Argument<int> @content, global::Rocks.RefStructArgument<global::System.ReadOnlySpan<string>> @args] => new(this.parent, @content, @args);
 					
-					internal global::IParamsMethodsCreateExpectations.SetupsExpectations.Indexer0Expectations this[[global::System.Runtime.InteropServices.Optional, global::System.Runtime.InteropServices.DefaultParameterValue(3)] int @content, global::Rocks.RefStructArgument<global::System.ReadOnlySpan<string>> @args] => new(this.parent, global::Rocks.Arg.Is(@content), @args);
+					internal global::IParamsMethodsCreateExpectations.SetupsExpectations.Indexer0Expectations this[[global::System.Runtime.InteropServices.Optional, global::System.Runtime.InteropServices.DefaultParameterValue(3)] int @content, global::Rocks.RefStructArgument<global::System.ReadOnlySpan<string>> @args] => new(this.parent, global::Rocks.Arg.Is(@content), new global::Rocks.RefStructArgument<global::System.ReadOnlySpan<string>>());
 					
 				}
 				
@@ -1369,7 +1369,7 @@ public static class ParamsGeneratorTests
 							{
 								foreach (var @handler in this.Expectations.handlers0)
 								{
-									if (@handler.@content.IsValid(@content!) &&
+									if (@handler.@content.IsValid(@content!, 3) &&
 										@handler.@args.IsValid(@args!))
 									{
 										@handler.CallCount++;
@@ -1414,7 +1414,7 @@ public static class ParamsGeneratorTests
 							{
 								foreach (var @handler in this.Expectations.handlers1)
 								{
-									if (@handler.@content.IsValid(@content!) &&
+									if (@handler.@content.IsValid(@content!, 3) &&
 										@handler.@args.IsValid(@args!) &&
 										@handler.@value.IsValid(@value!))
 									{
@@ -1637,7 +1637,7 @@ public static class ParamsGeneratorTests
 						
 						var @handler = new global::IParamsMethodsCreateExpectations.Handler0
 						{
-							@value = @value.Transform(3),
+							@value = @value,
 							@args = @args,
 						};
 						
@@ -1702,7 +1702,7 @@ public static class ParamsGeneratorTests
 							
 							foreach (var @handler in global::System.Runtime.InteropServices.CollectionsMarshal.AsSpan(this.Expectations.handlers0))
 							{
-								if (@handler.@value.IsValid(@value!) &&
+								if (@handler.@value.IsValid(@value!, 3) &&
 									@handler.@args.IsValid(@args!))
 								{
 									@foundMatch = true;
@@ -1925,7 +1925,7 @@ public static class ParamsGeneratorTests
 						
 							var @handler = new global::IParamsMethodsCreateExpectations.Handler0
 							{
-								@content = this.@content.Transform(3),
+								@content = this.@content,
 								@args = this.@args,
 							};
 							
@@ -1944,7 +1944,7 @@ public static class ParamsGeneratorTests
 							
 							var @handler = new global::IParamsMethodsCreateExpectations.Handler1
 							{
-								@content = this.@content.Transform(3),
+								@content = this.@content,
 								@args = this.@args,
 								@value = @value,
 							};
@@ -2024,7 +2024,7 @@ public static class ParamsGeneratorTests
 							{
 								foreach (var @handler in this.Expectations.handlers0)
 								{
-									if (@handler.@content.IsValid(@content!) &&
+									if (@handler.@content.IsValid(@content!, 3) &&
 										@handler.@args.IsValid(@args!))
 									{
 										@handler.CallCount++;
@@ -2069,7 +2069,7 @@ public static class ParamsGeneratorTests
 							{
 								foreach (var @handler in this.Expectations.handlers1)
 								{
-									if (@handler.@content.IsValid(@content!) &&
+									if (@handler.@content.IsValid(@content!, 3) &&
 										@handler.@args.IsValid(@args!) &&
 										@handler.@value.IsValid(@value!))
 									{
@@ -2291,7 +2291,7 @@ public static class ParamsGeneratorTests
 						
 						var @handler = new global::IParamsMethodsCreateExpectations.Handler0
 						{
-							@value = @value.Transform(3),
+							@value = @value,
 							@args = @args,
 						};
 						
@@ -2356,7 +2356,7 @@ public static class ParamsGeneratorTests
 							
 							foreach (var @handler in global::System.Runtime.InteropServices.CollectionsMarshal.AsSpan(this.Expectations.handlers0))
 							{
-								if (@handler.@value.IsValid(@value!) &&
+								if (@handler.@value.IsValid(@value!, 3) &&
 									@handler.@args.IsValid(@args!))
 								{
 									@foundMatch = true;
@@ -2578,7 +2578,7 @@ public static class ParamsGeneratorTests
 						
 							var @handler = new global::IParamsMethodsCreateExpectations.Handler0
 							{
-								@content = this.@content.Transform(3),
+								@content = this.@content,
 								@args = this.@args,
 							};
 							
@@ -2597,7 +2597,7 @@ public static class ParamsGeneratorTests
 							
 							var @handler = new global::IParamsMethodsCreateExpectations.Handler1
 							{
-								@content = this.@content.Transform(3),
+								@content = this.@content,
 								@args = this.@args,
 								@value = @value,
 							};
@@ -2677,7 +2677,7 @@ public static class ParamsGeneratorTests
 							{
 								foreach (var @handler in this.Expectations.handlers0)
 								{
-									if (@handler.@content.IsValid(@content!) &&
+									if (@handler.@content.IsValid(@content!, 3) &&
 										@handler.@args.IsValid(@args!))
 									{
 										@handler.CallCount++;
@@ -2722,7 +2722,7 @@ public static class ParamsGeneratorTests
 							{
 								foreach (var @handler in this.Expectations.handlers1)
 								{
-									if (@handler.@content.IsValid(@content!) &&
+									if (@handler.@content.IsValid(@content!, 3) &&
 										@handler.@args.IsValid(@args!) &&
 										@handler.@value.IsValid(@value!))
 									{

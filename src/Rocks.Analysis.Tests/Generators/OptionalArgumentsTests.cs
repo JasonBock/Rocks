@@ -74,7 +74,7 @@ public static class OptionalArgumentsTests
 						
 						var @handler = new global::ICallerParameterCreateExpectations.Handler0
 						{
-							@propertyName = @propertyName.Transform(null),
+							@propertyName = @propertyName,
 						};
 						
 						this.parent.handlers0 ??= new(1);
@@ -176,7 +176,7 @@ public static class OptionalArgumentsTests
 						{
 							foreach (var @handler in global::System.Runtime.InteropServices.CollectionsMarshal.AsSpan(this.Expectations.handlers0))
 							{
-								if (@handler.@propertyName.IsValid(@propertyName!))
+								if (@handler.@propertyName.IsValid(@propertyName!, null))
 								{
 									@handler.CallCount++;
 									if (@handler.Exception is not null) { throw @handler.Exception; }
@@ -221,7 +221,7 @@ public static class OptionalArgumentsTests
 						{
 							foreach (var @handler in global::System.Runtime.InteropServices.CollectionsMarshal.AsSpan(this.Expectations.handlers1))
 							{
-								if (@handler.@propertyName.IsValid(@propertyName!))
+								if (@handler.@propertyName.IsValid(@propertyName!, null))
 								{
 									@handler.CallCount++;
 									if (@handler.Exception is not null) { throw @handler.Exception; }
@@ -445,8 +445,8 @@ public static class OptionalArgumentsTests
 						var @handler = new global::IHaveOptionalArgumentsCreateExpectations.Handler0
 						{
 							@a = @a,
-							@b = @b.Transform("b"),
-							@c = @c.Transform(3.2),
+							@b = @b,
+							@c = @c,
 						};
 						
 						this.parent.handlers0 ??= new(1);
@@ -484,7 +484,7 @@ public static class OptionalArgumentsTests
 							var @handler = new global::IHaveOptionalArgumentsCreateExpectations.Handler1
 							{
 								@a = this.@a,
-								@b = this.@b.Transform("b"),
+								@b = this.@b,
 							};
 							
 							this.parent.handlers1 ??= new(1);
@@ -503,7 +503,7 @@ public static class OptionalArgumentsTests
 							var @handler = new global::IHaveOptionalArgumentsCreateExpectations.Handler2
 							{
 								@a = this.@a,
-								@b = this.@b.Transform("b"),
+								@b = this.@b,
 								@value = @value,
 							};
 							
@@ -593,8 +593,8 @@ public static class OptionalArgumentsTests
 							foreach (var @handler in global::System.Runtime.InteropServices.CollectionsMarshal.AsSpan(this.Expectations.handlers0))
 							{
 								if (@handler.@a.IsValid(@a!) &&
-									@handler.@b.IsValid(@b!) &&
-									@handler.@c.IsValid(@c!))
+									@handler.@b.IsValid(@b!, "b") &&
+									@handler.@c.IsValid(@c!, 3.2))
 								{
 									@foundMatch = true;
 									@handler.CallCount++;
@@ -649,7 +649,7 @@ public static class OptionalArgumentsTests
 								foreach (var @handler in this.Expectations.handlers1)
 								{
 									if (@handler.@a.IsValid(@a!) &&
-										@handler.@b.IsValid(@b!))
+										@handler.@b.IsValid(@b!, "b"))
 									{
 										@handler.CallCount++;
 										if (@handler.Exception is not null) { throw @handler.Exception; }
@@ -694,7 +694,7 @@ public static class OptionalArgumentsTests
 								foreach (var @handler in this.Expectations.handlers2)
 								{
 									if (@handler.@a.IsValid(@a!) &&
-										@handler.@b.IsValid(@b!) &&
+										@handler.@b.IsValid(@b!, "b") &&
 										@handler.@value.IsValid(@value!))
 									{
 										@handler.CallCount++;
@@ -937,7 +937,7 @@ public static class OptionalArgumentsTests
 						{
 							@mustHave = @mustHave,
 							@data = @data,
-							@value = @value.Transform(3),
+							@value = @value,
 						};
 						
 						this.parent.handlers0 ??= new(1);
@@ -1004,7 +1004,7 @@ public static class OptionalArgumentsTests
 							{
 								if (@handler.@mustHave.IsValid(@mustHave!) &&
 									@handler.@data.IsValid(@data!) &&
-									@handler.@value.IsValid(@value!))
+									@handler.@value.IsValid(@value!, 3))
 								{
 									@foundMatch = true;
 									@handler.CallCount++;
@@ -1218,7 +1218,7 @@ public static class OptionalArgumentsTests
 						var @handler = new global::IStuffCreateExpectations.Handler0
 						{
 							@mustHave = @mustHave,
-							@value = @value.Transform(3),
+							@value = @value,
 							@data = @data,
 						};
 						
@@ -1285,7 +1285,7 @@ public static class OptionalArgumentsTests
 							foreach (var @handler in global::System.Runtime.InteropServices.CollectionsMarshal.AsSpan(this.Expectations.handlers0))
 							{
 								if (@handler.@mustHave.IsValid(@mustHave!) &&
-									@handler.@value.IsValid(@value!) &&
+									@handler.@value.IsValid(@value!, 3) &&
 									@handler.@data.IsValid(@data!))
 								{
 									@foundMatch = true;

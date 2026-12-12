@@ -3628,7 +3628,7 @@ public static class MethodGeneratorTests
 						var @handler = new global::MockTests.IMapperCreateExpectations.Handler0<TDestination>
 						{
 							@source = @source,
-							@parameters = @parameters.Transform(null),
+							@parameters = @parameters,
 							@membersToExpand = @membersToExpand,
 						};
 						
@@ -3733,7 +3733,7 @@ public static class MethodGeneratorTests
 								if (@genericHandler is global::MockTests.IMapperCreateExpectations.Handler0<TDestination> @handler)
 								{
 									if (@handler.@source.IsValid(@source!) &&
-										@handler.@parameters.IsValid(@parameters!) &&
+										@handler.@parameters.IsValid(@parameters!, null) &&
 										@handler.@membersToExpand.IsValid(@membersToExpand!))
 									{
 										@handler.CallCount++;
@@ -4032,8 +4032,8 @@ public static class MethodGeneratorTests
 						var @handler = new global::MockTests.IHaveOptionalArgumentsCreateExpectations.Handler0
 						{
 							@a = @a,
-							@b = @b.Transform("b"),
-							@c = @c.Transform(3.2),
+							@b = @b,
+							@c = @c,
 						};
 						
 						this.parent.handlers0 ??= new(1);
@@ -4099,8 +4099,8 @@ public static class MethodGeneratorTests
 							foreach (var @handler in global::System.Runtime.InteropServices.CollectionsMarshal.AsSpan(this.Expectations.handlers0))
 							{
 								if (@handler.@a.IsValid(@a!) &&
-									@handler.@b.IsValid(@b!) &&
-									@handler.@c.IsValid(@c!))
+									@handler.@b.IsValid(@b!, "b") &&
+									@handler.@c.IsValid(@c!, 3.2))
 								{
 									@foundMatch = true;
 									@handler.CallCount++;
@@ -4320,7 +4320,7 @@ public static class MethodGeneratorTests
 						var @handler = new global::MockTests.IProjectionCreateExpectations.Handler0
 						{
 							@a = @a,
-							@b = @b.Transform(22),
+							@b = @b,
 							@values = @values,
 						};
 						
@@ -4387,7 +4387,7 @@ public static class MethodGeneratorTests
 							foreach (var @handler in global::System.Runtime.InteropServices.CollectionsMarshal.AsSpan(this.Expectations.handlers0))
 							{
 								if (@handler.@a.IsValid(@a!) &&
-									@handler.@b.IsValid(@b!) &&
+									@handler.@b.IsValid(@b!, 22) &&
 									@handler.@values.IsValid(@values!))
 								{
 									@foundMatch = true;

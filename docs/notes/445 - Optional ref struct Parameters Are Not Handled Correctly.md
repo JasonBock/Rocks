@@ -59,6 +59,6 @@ So, here's the things to do:
     * DONE - Unit
     * DONE - Integration
 * DONE - Run code gen tests to see that the current bug is gone
-* Clean up unit that have small delta failures, they just need updates because of the `Transform()` and `IsValid()` changes.
-* Update changelog
-* Update overview docs to explain how `ref struct`s and default values for parameters work.
+* DONE - Clean up unit that have small delta failures, they just need updates because of the `Transform()` and `IsValid()` changes.
+* DONE - Update changelog
+* DONE - Update overview docs to explain how `ref struct`s and default values for parameters work.
