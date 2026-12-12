@@ -55,6 +55,9 @@ So, here's the things to do:
 * DONE - When `isGeneratedWithDefaults` is set, we need to change if the value is a `ref struct` that it passes in `new()` - in other words, a new instance of `RefStructArgument<>`, rather than the parameter value itself because there is no way to convert it.
     * DONE - `MethodExpectationsMethodBuilder`
     * DONE - `IndexerExpectationsIndexerBuilder`
-* Add unit and integration tests to verify this
+* DONE - Add unit and integration tests to verify this
+    * DONE - Unit
+    * DONE - Integration
 * Run code gen tests to see that the current bug is gone
 * Clean up unit that have small delta failures, they just need updates because of the `Transform()` and `IsValid()` changes.
+* Update overview docs to explain how `ref struct`s and default values for parameters work.
