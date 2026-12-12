@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Required properties in the inheritance hierarchy are now generated correctly in the mock type (issue [#444](https://github.com/JasonBock/Rocks/issues/444))
+- `ref struct` parameters with default values no longer cause a compilation issue (issue [#445](https://github.com/JasonBock/Rocks/issues/445))
 
 ## [11.0.0] - 2026-11-22
 

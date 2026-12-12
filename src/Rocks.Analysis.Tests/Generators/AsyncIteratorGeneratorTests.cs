@@ -113,7 +113,7 @@ public static class AsyncIteratorGeneratorTests
 						
 						var @handler = new global::AsyncEnumerationCreateExpectations.Handler3
 						{
-							@cancellationToken = @cancellationToken.Transform(default),
+							@cancellationToken = @cancellationToken,
 						};
 						
 						this.parent.handlers3 ??= new(1);
@@ -265,7 +265,7 @@ public static class AsyncIteratorGeneratorTests
 						{
 							foreach (var @handler in global::System.Runtime.InteropServices.CollectionsMarshal.AsSpan(this.Expectations.handlers3))
 							{
-								if (@handler.@cancellationToken.IsValid(@cancellationToken!))
+								if (@handler.@cancellationToken.IsValid(@cancellationToken!, default))
 								{
 									@handler.CallCount++;
 									if (@handler.Exception is not null) { throw @handler.Exception; }

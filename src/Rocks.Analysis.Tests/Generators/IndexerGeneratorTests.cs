@@ -1686,7 +1686,7 @@ public static class IndexerGeneratorTests
 							var @handler = new global::IHaveOptionalArgumentsCreateExpectations.Handler0
 							{
 								@a = this.@a,
-								@b = this.@b.Transform("b"),
+								@b = this.@b,
 							};
 							
 							this.parent.handlers0 ??= new(1);
@@ -1705,7 +1705,7 @@ public static class IndexerGeneratorTests
 							var @handler = new global::IHaveOptionalArgumentsCreateExpectations.Handler1
 							{
 								@a = this.@a,
-								@b = this.@b.Transform("b"),
+								@b = this.@b,
 								@value = @value,
 							};
 							
@@ -1785,7 +1785,7 @@ public static class IndexerGeneratorTests
 								foreach (var @handler in this.Expectations.handlers0)
 								{
 									if (@handler.@a.IsValid(@a!) &&
-										@handler.@b.IsValid(@b!))
+										@handler.@b.IsValid(@b!, "b"))
 									{
 										@handler.CallCount++;
 										if (@handler.Exception is not null) { throw @handler.Exception; }
@@ -1830,7 +1830,7 @@ public static class IndexerGeneratorTests
 								foreach (var @handler in this.Expectations.handlers1)
 								{
 									if (@handler.@a.IsValid(@a!) &&
-										@handler.@b.IsValid(@b!) &&
+										@handler.@b.IsValid(@b!, "b") &&
 										@handler.@value.IsValid(@value!))
 									{
 										@handler.CallCount++;

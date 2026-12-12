@@ -1028,7 +1028,7 @@ public static class AttributeGeneratorTests
 						var @handler = new global::CallerCreateExpectations.Handler3
 						{
 							@newValue = @newValue,
-							@propertyName = @propertyName.Transform(null),
+							@propertyName = @propertyName,
 						};
 						
 						this.parent.handlers3 ??= new(1);
@@ -1185,7 +1185,7 @@ public static class AttributeGeneratorTests
 							foreach (var @handler in global::System.Runtime.InteropServices.CollectionsMarshal.AsSpan(this.Expectations.handlers3))
 							{
 								if (@handler.@newValue.IsValid(@newValue!) &&
-									@handler.@propertyName.IsValid(@propertyName!))
+									@handler.@propertyName.IsValid(@propertyName!, null))
 								{
 									@foundMatch = true;
 									@handler.CallCount++;

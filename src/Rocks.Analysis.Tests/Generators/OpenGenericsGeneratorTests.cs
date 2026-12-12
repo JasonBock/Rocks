@@ -2242,7 +2242,7 @@ public static class OpenGenericsGeneratorTests
 						var @handler = new global::IHasTypeConverterOptionsCreateExpectations<TClass, TMember>.Handler0<TMember1>
 						{
 							@expression = @expression,
-							@useExistingMap = @useExistingMap.Transform(true),
+							@useExistingMap = @useExistingMap,
 						};
 						
 						this.parent.handlers0 ??= new(1);
@@ -2307,7 +2307,7 @@ public static class OpenGenericsGeneratorTests
 								if (@genericHandler is global::IHasTypeConverterOptionsCreateExpectations<TClass, TMember>.Handler0<TMember1> @handler)
 								{
 									if (@handler.@expression.IsValid(@expression!) &&
-										@handler.@useExistingMap.IsValid(@useExistingMap!))
+										@handler.@useExistingMap.IsValid(@useExistingMap!, true))
 									{
 										@handler.CallCount++;
 										if (@handler.Exception is not null) { throw @handler.Exception; }
@@ -3857,7 +3857,7 @@ public static class OpenGenericsGeneratorTests
 						var @handler = new global::IReaderWriterCreateExpectations<TCollection, TConcreteCollection, TElement>.Handler0
 						{
 							@manager = @manager,
-							@existingObject = @existingObject.Transform(null),
+							@existingObject = @existingObject,
 						};
 						
 						this.parent.handlers0 ??= new(1);
@@ -3921,7 +3921,7 @@ public static class OpenGenericsGeneratorTests
 							foreach (var @handler in global::System.Runtime.InteropServices.CollectionsMarshal.AsSpan(this.Expectations.handlers0))
 							{
 								if (@handler.@manager.IsValid(@manager!) &&
-									@handler.@existingObject.IsValid(@existingObject!))
+									@handler.@existingObject.IsValid(@existingObject!, null))
 								{
 									@handler.CallCount++;
 									if (@handler.Exception is not null) { throw @handler.Exception; }

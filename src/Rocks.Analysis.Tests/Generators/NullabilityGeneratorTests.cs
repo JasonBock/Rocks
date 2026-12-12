@@ -117,7 +117,7 @@ public static class NullabilityGeneratorTests
 						{
 							@name = @name,
 							@description = @description,
-							@defaultValue = @defaultValue.Transform(default!),
+							@defaultValue = @defaultValue,
 						};
 						
 						this.parent.handlers3 ??= new(1);
@@ -276,7 +276,7 @@ public static class NullabilityGeneratorTests
 								{
 									if (@handler.@name.IsValid(@name!) &&
 										@handler.@description.IsValid(@description!) &&
-										@handler.@defaultValue.IsValid(@defaultValue!))
+										@handler.@defaultValue.IsValid(@defaultValue!, default!))
 									{
 										@handler.CallCount++;
 										if (@handler.Exception is not null) { throw @handler.Exception; }

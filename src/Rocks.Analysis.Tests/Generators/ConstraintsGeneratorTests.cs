@@ -1244,7 +1244,7 @@ public static class ConstraintsGeneratorTests
 						var @handler = new global::ClassMapCreateExpectations<TClass>.Handler3<TMember>
 						{
 							@member = @member,
-							@useExistingMap = @useExistingMap.Transform(true),
+							@useExistingMap = @useExistingMap,
 						};
 						
 						this.parent.handlers3 ??= new(1);
@@ -1403,7 +1403,7 @@ public static class ConstraintsGeneratorTests
 								if (@genericHandler is global::ClassMapCreateExpectations<TClass>.Handler3<TMember> @handler)
 								{
 									if (@handler.@member.IsValid(@member!) &&
-										@handler.@useExistingMap.IsValid(@useExistingMap!))
+										@handler.@useExistingMap.IsValid(@useExistingMap!, true))
 									{
 										@foundMatch = true;
 										@handler.CallCount++;

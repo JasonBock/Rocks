@@ -78,7 +78,7 @@ public static class DefaultValuesGeneratorTests
 						var @handler = new global::MockTests.IRequestCreateExpectations<T>.Handler0
 						{
 							@values = @values,
-							@someStruct = @someStruct.Transform(default),
+							@someStruct = @someStruct,
 						};
 						
 						this.parent.handlers0 ??= new(1);
@@ -104,7 +104,7 @@ public static class DefaultValuesGeneratorTests
 						var @handler = new global::MockTests.IRequestCreateExpectations<T>.Handler1
 						{
 							@message = @message,
-							@someStruct = @someStruct.Transform(default),
+							@someStruct = @someStruct,
 						};
 						
 						this.parent.handlers1 ??= new(1);
@@ -176,7 +176,7 @@ public static class DefaultValuesGeneratorTests
 							foreach (var @handler in global::System.Runtime.InteropServices.CollectionsMarshal.AsSpan(this.Expectations.handlers0))
 							{
 								if (@handler.@values.IsValid(@values!) &&
-									@handler.@someStruct.IsValid(@someStruct!))
+									@handler.@someStruct.IsValid(@someStruct!, default))
 								{
 									@handler.CallCount++;
 									if (@handler.Exception is not null) { throw @handler.Exception; }
@@ -224,7 +224,7 @@ public static class DefaultValuesGeneratorTests
 							foreach (var @handler in global::System.Runtime.InteropServices.CollectionsMarshal.AsSpan(this.Expectations.handlers1))
 							{
 								if (@handler.@message.IsValid(@message!) &&
-									@handler.@someStruct.IsValid(@someStruct!))
+									@handler.@someStruct.IsValid(@someStruct!, default))
 								{
 									@handler.CallCount++;
 									if (@handler.Exception is not null) { throw @handler.Exception; }
@@ -451,7 +451,7 @@ public static class DefaultValuesGeneratorTests
 						
 						var @handler = new global::IGenericDefaultCreateExpectations.Handler0<T>
 						{
-							@initialValue = @initialValue.Transform(default!),
+							@initialValue = @initialValue,
 						};
 						
 						this.parent.handlers0 ??= new(1);
@@ -516,7 +516,7 @@ public static class DefaultValuesGeneratorTests
 							{
 								if (@genericHandler is global::IGenericDefaultCreateExpectations.Handler0<T> @handler)
 								{
-									if (@handler.@initialValue.IsValid(@initialValue!))
+									if (@handler.@initialValue.IsValid(@initialValue!, default!))
 									{
 										@foundMatch = true;
 										@handler.CallCount++;
@@ -726,7 +726,7 @@ public static class DefaultValuesGeneratorTests
 						
 						var @handler = new global::IUseInfinityCreateExpectations.Handler0
 						{
-							@value = @value.Transform(double.PositiveInfinity),
+							@value = @value,
 						};
 						
 						this.parent.handlers0 ??= new(1);
@@ -789,7 +789,7 @@ public static class DefaultValuesGeneratorTests
 							
 							foreach (var @handler in global::System.Runtime.InteropServices.CollectionsMarshal.AsSpan(this.Expectations.handlers0))
 							{
-								if (@handler.@value.IsValid(@value!))
+								if (@handler.@value.IsValid(@value!, double.PositiveInfinity))
 								{
 									@foundMatch = true;
 									@handler.CallCount++;

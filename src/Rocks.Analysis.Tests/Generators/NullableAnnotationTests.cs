@@ -841,7 +841,7 @@ public static class NullableAnnotationTests
 						
 						var @handler = new global::NeedNullableCreateExpectations.Handler3
 						{
-							@initializationData = @initializationData.Transform(null),
+							@initializationData = @initializationData,
 						};
 						
 						this.parent.handlers3 ??= new(1);
@@ -865,7 +865,7 @@ public static class NullableAnnotationTests
 						
 						var @handler = new global::NeedNullableCreateExpectations.Handler4
 						{
-							@initializationData = @initializationData.Transform(null),
+							@initializationData = @initializationData,
 						};
 						
 						this.parent.handlers4 ??= new(1);
@@ -1025,7 +1025,7 @@ public static class NullableAnnotationTests
 						{
 							foreach (var @handler in global::System.Runtime.InteropServices.CollectionsMarshal.AsSpan(this.Expectations.handlers3))
 							{
-								if (@handler.@initializationData.IsValid(@initializationData!))
+								if (@handler.@initializationData.IsValid(@initializationData!, null))
 								{
 									@handler.CallCount++;
 									if (@handler.Exception is not null) { throw @handler.Exception; }
@@ -1062,7 +1062,7 @@ public static class NullableAnnotationTests
 							
 							foreach (var @handler in global::System.Runtime.InteropServices.CollectionsMarshal.AsSpan(this.Expectations.handlers4))
 							{
-								if (@handler.@initializationData.IsValid(@initializationData!))
+								if (@handler.@initializationData.IsValid(@initializationData!, null))
 								{
 									@foundMatch = true;
 									@handler.CallCount++;
