@@ -24,7 +24,7 @@ public static class MockableEventDiscoveryTests
 			""";
 
 		var (typeSymbol, compilation) = await GetTypeSymbolAsync(code, targetTypeName);
-		var result = new MockableEventDiscovery(typeSymbol, typeSymbol.ContainingAssembly, compilation).Events;
+		var result = new MockableEventDiscovery(typeSymbol, typeSymbol.ContainingAssembly, [], compilation).Events;
 
 		using (Assert.EnterMultipleScope())
 		{
@@ -54,7 +54,7 @@ public static class MockableEventDiscoveryTests
 			""";
 
 		var (typeSymbol, compilation) = await GetTypeSymbolAsync(code, targetTypeName);
-		var result = new MockableEventDiscovery(typeSymbol, typeSymbol.ContainingAssembly, compilation).Events;
+		var result = new MockableEventDiscovery(typeSymbol, typeSymbol.ContainingAssembly, [], compilation).Events;
 
 		using (Assert.EnterMultipleScope())
 		{
@@ -86,7 +86,7 @@ public static class MockableEventDiscoveryTests
 			""";
 
 		var (typeSymbol, compilation) = await GetTypeSymbolAsync(code, targetTypeName);
-		var result = new MockableEventDiscovery(typeSymbol, typeSymbol.ContainingAssembly, compilation).Events;
+		var result = new MockableEventDiscovery(typeSymbol, typeSymbol.ContainingAssembly, [], compilation).Events;
 
 		using (Assert.EnterMultipleScope())
 		{
@@ -116,7 +116,7 @@ public static class MockableEventDiscoveryTests
 			""";
 
 		var (typeSymbol, compilation) = await GetTypeSymbolAsync(code, targetTypeName);
-		var result = new MockableEventDiscovery(typeSymbol, typeSymbol.ContainingAssembly, compilation).Events;
+		var result = new MockableEventDiscovery(typeSymbol, typeSymbol.ContainingAssembly, [], compilation).Events;
 
 		using (Assert.EnterMultipleScope())
 		{
@@ -147,7 +147,7 @@ public static class MockableEventDiscoveryTests
 			""";
 
 		var (typeSymbol, compilation) = await GetTypeSymbolAsync(code, targetTypeName);
-		var result = new MockableEventDiscovery(typeSymbol, typeSymbol.ContainingAssembly, compilation).Events;
+		var result = new MockableEventDiscovery(typeSymbol, typeSymbol.ContainingAssembly, [], compilation).Events;
 
 		using (Assert.EnterMultipleScope())
 		{
@@ -183,7 +183,7 @@ public static class MockableEventDiscoveryTests
 			""";
 
 		var (typeSymbol, compilation) = await GetTypeSymbolAsync(code, targetTypeName);
-		var result = new MockableEventDiscovery(typeSymbol, typeSymbol.ContainingAssembly, compilation).Events;
+		var result = new MockableEventDiscovery(typeSymbol, typeSymbol.ContainingAssembly, [], compilation).Events;
 
 		using (Assert.EnterMultipleScope())
 		{
@@ -228,7 +228,7 @@ public static class MockableEventDiscoveryTests
 			""";
 
 		var (typeSymbol, compilation) = await GetTypeSymbolAsync(code, targetTypeName);
-		var result = new MockableEventDiscovery(typeSymbol, typeSymbol.ContainingAssembly, compilation).Events;
+		var result = new MockableEventDiscovery(typeSymbol, typeSymbol.ContainingAssembly, [], compilation).Events;
 
 		using (Assert.EnterMultipleScope())
 		{

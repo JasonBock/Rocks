@@ -25,7 +25,7 @@ public static class MockablePropertyDiscoveryTests
 		var (typeSymbol, compilation) = await GetTypeSymbolAsync(code, targetTypeName);
 		var memberIdentifier = 0u;
 		var shims = new HashSet<ITypeSymbol>();
-		var result = new MockablePropertyDiscovery(typeSymbol, typeSymbol.ContainingAssembly, shims, ref memberIdentifier, compilation).Properties;
+		var result = new MockablePropertyDiscovery(typeSymbol, typeSymbol.ContainingAssembly, [], shims, ref memberIdentifier, compilation).Properties;
 
 		using (Assert.EnterMultipleScope())
 		{
@@ -55,7 +55,7 @@ public static class MockablePropertyDiscoveryTests
 		var (typeSymbol, compilation) = await GetTypeSymbolAsync(code, targetTypeName);
 		var memberIdentifier = 0u;
 		var shims = new HashSet<ITypeSymbol>();
-		var result = new MockablePropertyDiscovery(typeSymbol, typeSymbol.ContainingAssembly, shims, ref memberIdentifier, compilation).Properties;
+		var result = new MockablePropertyDiscovery(typeSymbol, typeSymbol.ContainingAssembly, [], shims, ref memberIdentifier, compilation).Properties;
 
 		using (Assert.EnterMultipleScope())
 		{
@@ -89,7 +89,7 @@ public static class MockablePropertyDiscoveryTests
 		var (typeSymbol, compilation) = await GetTypeSymbolAsync(code, targetTypeName);
 		var memberIdentifier = 0u;
 		var shims = new HashSet<ITypeSymbol>();
-		var result = new MockablePropertyDiscovery(typeSymbol, typeSymbol.ContainingAssembly, shims, ref memberIdentifier, compilation).Properties;
+		var result = new MockablePropertyDiscovery(typeSymbol, typeSymbol.ContainingAssembly, [], shims, ref memberIdentifier, compilation).Properties;
 
 		using (Assert.EnterMultipleScope())
 		{
@@ -142,7 +142,7 @@ public static class MockablePropertyDiscoveryTests
 		var (typeSymbol, compilation) = await GetTypeSymbolAsync(code, targetTypeName);
 		var memberIdentifier = 0u;
 		var shims = new HashSet<ITypeSymbol>();
-		var result = new MockablePropertyDiscovery(typeSymbol, typeSymbol.ContainingAssembly, shims, ref memberIdentifier, compilation).Properties;
+		var result = new MockablePropertyDiscovery(typeSymbol, typeSymbol.ContainingAssembly, [], shims, ref memberIdentifier, compilation).Properties;
 
 		using (Assert.EnterMultipleScope())
 		{
@@ -185,7 +185,7 @@ public static class MockablePropertyDiscoveryTests
 		var (typeSymbol, compilation) = await GetTypeSymbolAsync(code, targetTypeName);
 		var memberIdentifier = 0u;
 		var shims = new HashSet<ITypeSymbol>();
-		var result = new MockablePropertyDiscovery(typeSymbol, typeSymbol.ContainingAssembly, shims, ref memberIdentifier, compilation).Properties;
+		var result = new MockablePropertyDiscovery(typeSymbol, typeSymbol.ContainingAssembly, [], shims, ref memberIdentifier, compilation).Properties;
 
 		using (Assert.EnterMultipleScope())
 		{

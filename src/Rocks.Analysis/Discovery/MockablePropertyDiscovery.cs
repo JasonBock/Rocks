@@ -1,21 +1,22 @@
 ﻿using Microsoft.CodeAnalysis;
 using Rocks.Analysis.Extensions;
+using System.Collections.Immutable;
 
 namespace Rocks.Analysis.Discovery;
 
 internal sealed class MockablePropertyDiscovery
 {
 	internal MockablePropertyDiscovery(ITypeSymbol mockType, IAssemblySymbol containingAssemblyOfInvocationSymbol,
-		HashSet<ITypeSymbol> shims, ref uint memberIdentifier, Compilation compilation) =>
+		ImmutableList<ISymbol> hiddenSymbols, HashSet<ITypeSymbol> shims, ref uint memberIdentifier, Compilation compilation) =>
 			this.Properties =
 				mockType.TypeKind == TypeKind.Interface ?
-					GetPropertiesForInterface(mockType, containingAssemblyOfInvocationSymbol,
-						shims, ref memberIdentifier, compilation) :
-					GetPropertiesForClass(mockType, containingAssemblyOfInvocationSymbol,
-						shims, ref memberIdentifier, compilation);
+					MockablePropertyDiscovery.GetPropertiesForInterface(mockType, containingAssemblyOfInvocationSymbol,
+						hiddenSymbols, shims, ref memberIdentifier, compilation) :
+					MockablePropertyDiscovery.GetPropertiesForClass(mockType, containingAssemblyOfInvocationSymbol,
+						hiddenSymbols, shims, ref memberIdentifier, compilation);
 
 	private static MockableProperties GetPropertiesForClass(ITypeSymbol mockType, IAssemblySymbol containingAssemblyOfInvocationSymbol,
-		HashSet<ITypeSymbol> shims, ref uint memberIdentifier, Compilation compilation)
+		ImmutableList<ISymbol> hiddenSymbols, HashSet<ITypeSymbol> shims, ref uint memberIdentifier, Compilation compilation)
 	{
 		static bool AreParametersEqual(IPropertySymbol property1, IPropertySymbol property2)
 		{
@@ -46,7 +47,7 @@ internal sealed class MockablePropertyDiscovery
 		foreach (var hierarchyType in hierarchy)
 		{
 			foreach (var hierarchyProperty in hierarchyType.GetMembers().OfType<IPropertySymbol>()
-				.Where(_ => _.IsIndexer || _.CanBeReferencedByName))
+				.Where(_ => (_.IsIndexer || _.CanBeReferencedByName) && !hiddenSymbols.Contains(_)))
 			{
 				var canBeSeen = hierarchyProperty.CanBeSeenByContainingAssembly(containingAssemblyOfInvocationSymbol, compilation);
 
@@ -108,11 +109,12 @@ internal sealed class MockablePropertyDiscovery
 	}
 
 	private static MockableProperties GetPropertiesForInterface(ITypeSymbol mockType, IAssemblySymbol containingAssemblyOfInvocationSymbol,
-		HashSet<ITypeSymbol> shims, ref uint memberIdentifier, Compilation compilation)
+		ImmutableList<ISymbol> hiddenSymbols, HashSet<ITypeSymbol> shims, ref uint memberIdentifier, Compilation compilation)
 	{
-		static bool IsPropertyToExamine(IPropertySymbol property) =>
+		static bool IsPropertyToExamine(IPropertySymbol property, ImmutableList<ISymbol> hiddenSymbols) =>
 			!property.IsStatic && (property.IsAbstract || property.IsVirtual) &&
-			(property.IsIndexer || property.CanBeReferencedByName);
+			(property.IsIndexer || property.CanBeReferencedByName) &&
+			!hiddenSymbols.Contains(property);
 
 		var properties = new List<MockablePropertyResult>();
 		var inaccessibleAbstractMembers = false;
@@ -123,7 +125,7 @@ internal sealed class MockablePropertyDiscovery
 			// Report if this method is a static abstract method.
 			hasStaticAbstractProperties |= selfProperty.IsStatic && selfProperty.IsAbstract;
 
-			if (IsPropertyToExamine(selfProperty))
+			if (IsPropertyToExamine(selfProperty, hiddenSymbols))
 			{
 				if (!selfProperty.CanBeSeenByContainingAssembly(containingAssemblyOfInvocationSymbol, compilation))
 				{
@@ -159,7 +161,7 @@ internal sealed class MockablePropertyDiscovery
 				// Report if this method is a static abstract method.
 				hasStaticAbstractProperties |= selfBaseProperty.IsStatic && selfBaseProperty.IsAbstract;
 
-				if (IsPropertyToExamine(selfBaseProperty))
+				if (IsPropertyToExamine(selfBaseProperty, hiddenSymbols))
 				{
 					if (!selfBaseProperty.CanBeSeenByContainingAssembly(containingAssemblyOfInvocationSymbol, compilation))
 					{

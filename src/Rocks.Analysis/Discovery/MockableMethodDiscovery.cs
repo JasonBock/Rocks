@@ -7,7 +7,7 @@ namespace Rocks.Analysis.Discovery;
 internal sealed class MockableMethodDiscovery
 {
 	internal MockableMethodDiscovery(ITypeSymbol mockType, IAssemblySymbol containingAssemblyOfInvocationSymbol,
-		HashSet<ITypeSymbol> shims, Compilation compilation, ref uint memberIdentifier)
+		ImmutableList<ISymbol> hiddenSymbols, HashSet<ITypeSymbol> shims, Compilation compilation, ref uint memberIdentifier)
 	{
 		// We need to get the set of methods from object (static, instance, virtual, non-virtual, doesn't matter)
 		// because the mock object will derive from object,
@@ -26,14 +26,14 @@ internal sealed class MockableMethodDiscovery
 
 		this.Methods =
 			mockType.TypeKind == TypeKind.Interface ?
-				GetMethodsForInterface(
-					mockType, containingAssemblyOfInvocationSymbol, shims, objectMethods, ref memberIdentifier, compilation) :
-				GetMethodsForClass(
-					mockType, containingAssemblyOfInvocationSymbol, shims, objectMethods, ref memberIdentifier, compilation);
+				MockableMethodDiscovery.GetMethodsForInterface(
+					mockType, containingAssemblyOfInvocationSymbol, hiddenSymbols, shims, objectMethods, ref memberIdentifier, compilation) :
+				MockableMethodDiscovery.GetMethodsForClass(
+					mockType, containingAssemblyOfInvocationSymbol, hiddenSymbols, shims, objectMethods, ref memberIdentifier, compilation);
 	}
 
 	private static MockableMethods GetMethodsForClass(ITypeSymbol mockType, IAssemblySymbol containingAssemblyOfInvocationSymbol,
-		HashSet<ITypeSymbol> shims, ImmutableArray<IMethodSymbol> objectMethods, ref uint memberIdentifier,
+		ImmutableList<ISymbol> hiddenSymbols, HashSet<ITypeSymbol> shims, ImmutableArray<IMethodSymbol> objectMethods, ref uint memberIdentifier,
 		Compilation compilation)
 	{
 		var methods = new List<MockableMethodResult>();
@@ -44,7 +44,7 @@ internal sealed class MockableMethodDiscovery
 		foreach (var hierarchyType in hierarchy)
 		{
 			var hierarchyMethods = hierarchyType.GetMembers().OfType<IMethodSymbol>()
-				.Where(_ => _.MethodKind == MethodKind.Ordinary && _.CanBeReferencedByName).ToArray();
+				.Where(_ => _.MethodKind == MethodKind.Ordinary && _.CanBeReferencedByName && !hiddenSymbols.Contains(_)).ToArray();
 
 			if (hierarchyMethods.Length > 0)
 			{
@@ -128,14 +128,15 @@ internal sealed class MockableMethodDiscovery
 	}
 
 	private static MockableMethods GetMethodsForInterface(ITypeSymbol mockType, IAssemblySymbol containingAssemblyOfInvocationSymbol,
-		HashSet<ITypeSymbol> shims, ImmutableArray<IMethodSymbol> objectMethods, ref uint memberIdentifier,
+		ImmutableList<ISymbol> hiddenSymbols, HashSet<ITypeSymbol> shims, ImmutableArray<IMethodSymbol> objectMethods, ref uint memberIdentifier,
 		Compilation compilation)
 	{
 		// We don't want to include non-virtual static methods.
 		// Later on in MockModel I make a check for static abstract methods.
-		static bool IsMethodToExamine(IMethodSymbol method) =>
+		static bool IsMethodToExamine(IMethodSymbol method, ImmutableList<ISymbol> hiddenSymbols) =>
 			!method.IsStatic && (method.IsAbstract || method.IsVirtual) &&
-			method.MethodKind == MethodKind.Ordinary && method.CanBeReferencedByName;
+			method.MethodKind == MethodKind.Ordinary && method.CanBeReferencedByName &&
+			!hiddenSymbols.Contains(method);
 
 		var methods = new List<MockableMethodResult>();
 		var inaccessibleAbstractMembers = false;
@@ -146,7 +147,7 @@ internal sealed class MockableMethodDiscovery
 			// Report if this method is a static abstract method.
 			hasStaticAbstractMethods |= selfMethod.IsStatic && selfMethod.IsAbstract;
 
-			if (IsMethodToExamine(selfMethod))
+			if (IsMethodToExamine(selfMethod, hiddenSymbols))
 			{
 				if (!selfMethod.CanBeSeenByContainingAssembly(containingAssemblyOfInvocationSymbol, compilation) &&
 					(selfMethod.IsAbstract || selfMethod.IsVirtual))
@@ -195,7 +196,7 @@ internal sealed class MockableMethodDiscovery
 				// Report if this method is a static abstract method.
 				hasStaticAbstractMethods |= selfBaseMethod.IsStatic && selfBaseMethod.IsAbstract;
 
-				if (IsMethodToExamine(selfBaseMethod))
+				if (IsMethodToExamine(selfBaseMethod, hiddenSymbols))
 				{
 					if (!selfBaseMethod.CanBeSeenByContainingAssembly(containingAssemblyOfInvocationSymbol, compilation))
 					{

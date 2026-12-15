@@ -1,26 +1,27 @@
 ﻿using Microsoft.CodeAnalysis;
 using Rocks.Analysis.Extensions;
+using System.Collections.Immutable;
 
 namespace Rocks.Analysis.Discovery;
 
 internal sealed class MockableEventDiscovery
 {
 	internal MockableEventDiscovery(ITypeSymbol mockType, IAssemblySymbol containingAssemblyOfInvocationSymbol,
-		Compilation compilation) =>
+		ImmutableList<ISymbol> hiddenSymbols, Compilation compilation) =>
 		this.Events =
 			mockType.TypeKind == TypeKind.Interface ?
-				GetEventsForInterface(mockType, containingAssemblyOfInvocationSymbol, compilation) :
-				GetEventsForClass(mockType, containingAssemblyOfInvocationSymbol, compilation);
+				MockableEventDiscovery.GetEventsForInterface(mockType, containingAssemblyOfInvocationSymbol, hiddenSymbols, compilation) :
+				MockableEventDiscovery.GetEventsForClass(mockType, containingAssemblyOfInvocationSymbol, hiddenSymbols, compilation);
 
 	private static MockableEvents GetEventsForClass(ITypeSymbol mockType, IAssemblySymbol containingAssemblyOfInvocationSymbol,
-		Compilation compilation)
+		ImmutableList<ISymbol> hiddenSymbols, Compilation compilation)
 	{
 		var events = new List<MockableEventResult>();
 		var inaccessibleAbstractMembers = false;
 
 		foreach (var selfEvent in mockType.GetMembers().OfType<IEventSymbol>()
 			.Where(_ => !_.IsStatic && _.CanBeReferencedByName &&
-				(_.IsAbstract || _.IsVirtual)))
+				(_.IsAbstract || _.IsVirtual) && !hiddenSymbols.Contains(_)))
 		{
 			var canBeSeen = selfEvent.CanBeSeenByContainingAssembly(containingAssemblyOfInvocationSymbol, compilation);
 
@@ -38,18 +39,19 @@ internal sealed class MockableEventDiscovery
 	}
 
 	private static MockableEvents GetEventsForInterface(ITypeSymbol mockType, IAssemblySymbol containingAssemblyOfInvocationSymbol,
-		Compilation compilation)
+		ImmutableList<ISymbol> hiddenSymbols, Compilation compilation)
 	{
-		static bool IsEventToExamine(IEventSymbol @event) =>
+		static bool IsEventToExamine(IEventSymbol @event, ImmutableList<ISymbol> hiddenSymbols) =>
 			!@event.IsStatic &&
 			(@event.IsAbstract || @event.IsVirtual) &&
-			@event.CanBeReferencedByName;
+			@event.CanBeReferencedByName &&
+			!hiddenSymbols.Contains(@event);
 
 		var events = new List<MockableEventResult>();
 		var inaccessibleAbstractMembers = false;
 
 		foreach (var selfEvent in mockType.GetMembers().OfType<IEventSymbol>()
-			.Where(IsEventToExamine))
+			.Where(@event => IsEventToExamine(@event, hiddenSymbols)))
 		{
 			if (!selfEvent.CanBeSeenByContainingAssembly(containingAssemblyOfInvocationSymbol, compilation))
 			{
@@ -66,7 +68,7 @@ internal sealed class MockableEventDiscovery
 		foreach (var selfBaseInterface in mockType.AllInterfaces)
 		{
 			foreach (var selfBaseEvent in selfBaseInterface.GetMembers().OfType<IEventSymbol>()
-				.Where(IsEventToExamine))
+				.Where(@event => IsEventToExamine(@event, hiddenSymbols)))
 			{
 				if (!selfBaseEvent.CanBeSeenByContainingAssembly(containingAssemblyOfInvocationSymbol, compilation))
 				{

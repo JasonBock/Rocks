@@ -2,6 +2,7 @@
 using Rocks.Analysis.Diagnostics;
 using Rocks.Analysis.Discovery;
 using Rocks.Analysis.Extensions;
+using System.Collections.Immutable;
 
 namespace Rocks.Analysis.Models;
 
@@ -48,14 +49,15 @@ internal sealed record MockModel
 		var memberIdentifier = 0u;
 		var shims = new HashSet<ITypeSymbol>(SymbolEqualityComparer.Default);
 		var containingAssembly = compilation.Assembly;
+		var hiddenSymbols = MockModel.GetHiddenSymbols(typeToMock);
 
 		var constructors = new MockableConstructorDiscovery(typeToMock, containingAssembly, obsoleteAttribute, compilation).Constructors;
-		var methods = new MockableMethodDiscovery(typeToMock, compilation.Assembly, shims, compilation, ref memberIdentifier).Methods;
+		var methods = new MockableMethodDiscovery(typeToMock, compilation.Assembly, hiddenSymbols, shims, compilation, ref memberIdentifier).Methods;
 		var methodMemberCount = methods.Results.Length;
 
-		var properties = new MockablePropertyDiscovery(typeToMock, containingAssembly, shims, ref memberIdentifier, compilation).Properties;
+		var properties = new MockablePropertyDiscovery(typeToMock, containingAssembly, hiddenSymbols, shims, ref memberIdentifier, compilation).Properties;
 		var propertyMemberCount = (int)memberIdentifier - methodMemberCount;
-		var events = new MockableEventDiscovery(typeToMock, containingAssembly, compilation).Events;
+		var events = new MockableEventDiscovery(typeToMock, containingAssembly, hiddenSymbols, compilation).Events;
 
 		foreach (var constructor in constructors)
 		{
@@ -161,6 +163,35 @@ internal sealed record MockModel
 						shims, new TypeMockModelMemberCount(methodMemberCount, propertyMemberCount), shouldResolveShims, buildType, codeVisibility),
 					buildType),
 			[.. diagnostics]);
+	}
+
+	private static ImmutableList<ISymbol> GetHiddenSymbols(ITypeSymbol typeSymbol)
+	{
+		var hiddenSymbols = new List<ISymbol>();
+		var symbols = new List<ISymbol>();
+
+		foreach (var hierarchyType in typeSymbol.GetInheritanceHierarchy())
+		{
+			// We eliminate fields and constructors from this search
+			foreach (var hierarchySymbol in hierarchyType.GetMembers().Where(
+				member => !(member.Kind == SymbolKind.Field || (member is IMethodSymbol method && method.MethodKind == MethodKind.Constructor))))
+			{
+				var hiddenSymbolsToRemove = symbols.Where(
+					symbol => symbol.Name == hierarchySymbol.Name &&
+						symbol.Kind != hierarchySymbol.Kind).ToArray();
+
+				hiddenSymbols.AddRange(hiddenSymbolsToRemove);
+
+				foreach (var hiddenSymbol in hiddenSymbolsToRemove)
+				{
+					symbols.Remove(hiddenSymbol);
+				}
+
+				symbols.Add(hierarchySymbol);
+			}
+		}
+
+		return [.. hiddenSymbols];
 	}
 
 	private MockModel(MockModelInformation? information, EquatableArray<Diagnostic> diagnostics) =>

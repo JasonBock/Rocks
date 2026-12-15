@@ -358,6 +358,8 @@ internal static class ITypeSymbolExtensions
 		return [.. namespaces];
 	}
 
+	// TODO: This really isn't true for interfaces, because the hierarchy isn't always flat with
+	// one ancestor.
 	internal static ImmutableArray<ITypeSymbol> GetInheritanceHierarchy(this ITypeSymbol self)
 	{
 		var hierarchy = new List<ITypeSymbol>();
