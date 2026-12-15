@@ -5,12 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [11.1.0] - Not Yet Released
+## [11.0.1] - 2026-12-15
 
 ### Fixed
 
 - Required properties in the inheritance hierarchy are now generated correctly in the mock type (issue [#444](https://github.com/JasonBock/Rocks/issues/444))
 - `ref struct` parameters with default values no longer cause a compilation issue (issue [#445](https://github.com/JasonBock/Rocks/issues/445))
+- Hidden members of a different kind are now filtered out (issue [#443](https://github.com/JasonBock/Rocks/issues/443))
 
 ## [11.0.0] - 2026-11-22
 
