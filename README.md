@@ -16,7 +16,7 @@ Reference the `Rocks` [NuGet package](https://www.nuget.org/packages/Rocks) - th
 
 ### Prerequisites
 
-The Rocks package targets .NET Standard 2.0 for host flexibility. That said, Rocks (as of `10.0.0`) will generate code that requires .NET 10.
+The Rocks package targets .NET Standard 2.0 for host flexibility. That said, Rocks (as of `11.0.0`) will generate code that requires .NET 11.
 
 ## Usage
 
