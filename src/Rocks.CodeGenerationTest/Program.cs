@@ -195,7 +195,7 @@ static void TestWithTypes()
 		new (typeof(MassTransit.AbstractUriException), []),
 		new (typeof(MathNet.Numerics.AppSwitches), []),
 		new (typeof(MediatR.ISender), []),
-		new (typeof(MessagePack.FormatterNotRegisteredException), []),
+		new (typeof(MessagePack.BuiltInFormatterFactory), []),
 		new (typeof(Microsoft.CodeAnalysis.SyntaxTree), []),
 		new (typeof(Microsoft.EntityFrameworkCore.Infrastructure.AccessorExtensions), []),
 		new (typeof(Microsoft.Extensions.DependencyInjection.AsyncServiceScope), []),

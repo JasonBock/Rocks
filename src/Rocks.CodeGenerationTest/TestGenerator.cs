@@ -27,7 +27,7 @@ internal static class TestGenerator
 	* Code access security (SYSLIB0003)
 	* EF "future" warnings (EF9100)
 	* Aspire evaluation warnings (ASPIRE*)
-	* StackExchange.Redis evaluation warnings (SER001, SER003, SER005, SER006, SER007, SER008, SER009, SER012)
+	* StackExchange.Redis evaluation warnings (SER001, SER003, SER005, SER006, SER007, SER008, SER009, SER011, SER012)
 	* Azure evaluation warnings (SCME0002)
 	* OpenTelemetry (OTEL1001)
 	* CodeAnalysis experiments (RSEXPERIMENTAL006)
@@ -85,6 +85,7 @@ internal static class TestGenerator
 		{ "SER007", ReportDiagnostic.Suppress },
 		{ "SER008", ReportDiagnostic.Suppress },
 		{ "SER009", ReportDiagnostic.Suppress },
+		{ "SER011", ReportDiagnostic.Suppress },
 		{ "SER012", ReportDiagnostic.Suppress },
 		{ "OTEL1001", ReportDiagnostic.Suppress },
 		{ "RSEXPERIMENTAL006", ReportDiagnostic.Suppress },
