@@ -1033,10 +1033,10 @@ Now Rocks will effectively ignore `ProcessData()` as an inaccesible abstract mem
 
 There are number of cases where Rocks will not be able to mock a given type (or Rocks won't due to technical reasons). Following are brief descriptions of those situations:
 
-* Sealed Types - Types that are sealed cannot be inherited from, and Rocks must create a type that derives from the target type.
+* Sealed Types - Types that are sealed cannot be inherited from, as Rocks must create a type that derives from the target type.
 * Obsolete Members - Members marked with `[Obsolete]` as an error cannot be mocked.
 * Obsolete Usage - Types with members that use obsolete types (e.g. as a parameter type) cannot be mocked.
-* No Mockable Members - Types that do not have any `abstract` members cannot have any members set up with expectations.
+* No Mockable Members - Types that do not have any `abstract` or `virtual` members cannot have any members set up with expectations.
 * No Accessible Constructors - If the target type is a class that has no accessible constructor, Rocks can't create it.
 * Special Types - Enums, value types, and delegates cannot be mocked.
 * Interface With Static Abstract Members - Right now, Rocks does not handle this, but there is [an issue](https://github.com/JasonBock/Rocks/issues/311) to try and support this case.
