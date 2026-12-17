@@ -722,12 +722,12 @@ mock.Foo();
 
 public ref struct Test
 {
-	public int Value { get; set; }
+  public int Value { get; set; }
 }
 
 public interface IUseDefaultTest
 {
-	void Foo(Test test = default);
+  void Foo(Test test = default);
 }
 ```
 
@@ -835,52 +835,52 @@ public sealed record Customer(string Name);
 
 public interface ICustomerService
 {
-	Customer Retrieve(uint id);
+  Customer Retrieve(uint id);
 }
 
 [NonParallelizable]
 internal sealed class RemovalTests
 {
-	private RockContext context;
-	private ICustomerServiceCreateExpectations customerExpectations;
-	private RetrieveAdornment retrieveAdornments;
+  private RockContext context;
+  private ICustomerServiceCreateExpectations customerExpectations;
+  private RetrieveAdornment retrieveAdornments;
 
-	[SetUp]
-	public void SetUp()
-	{
-		this.context = new();
-		this.customerExpectations = this.context.Create<ICustomerServiceCreateExpectations>();
-		this.retrieveAdornments = this.customerExpectations.Setups.Retrieve(123).ReturnValue(new Customer("Jane"));
-	}
+  [SetUp]
+  public void SetUp()
+  {
+    this.context = new();
+    this.customerExpectations = this.context.Create<ICustomerServiceCreateExpectations>();
+    this.retrieveAdornments = this.customerExpectations.Setups.Retrieve(123).ReturnValue(new Customer("Jane"));
+  }
 
-	[Test]
-	public void RetrieveCustomer()
-	{
-		var customerService = this.customerExpectations.Instance();
-		Assert.That(customerService.Retrieve(123).Name, Is.EqualTo("Jane"));
-	}
+  [Test]
+  public void RetrieveCustomer()
+  {
+    var customerService = this.customerExpectations.Instance();
+    Assert.That(customerService.Retrieve(123).Name, Is.EqualTo("Jane"));
+  }
 
-	[Test]
-	public void RetrieveDifferentCustomerViaAdornmentChange()
-	{
-		this.customerExpectations.Remove(this.retrieveAdornments);
-		this.retrieveAdornments = this.customerExpectations.Setups.Retrieve(456).ReturnValue(new Customer("Joe"));
-		var customerService = this.customerExpectations.Instance();
-		Assert.That(customerService.Retrieve(456).Name, Is.EqualTo("Joe"));
-	}
+  [Test]
+  public void RetrieveDifferentCustomerViaAdornmentChange()
+  {
+    this.customerExpectations.Remove(this.retrieveAdornments);
+    this.retrieveAdornments = this.customerExpectations.Setups.Retrieve(456).ReturnValue(new Customer("Joe"));
+    var customerService = this.customerExpectations.Instance();
+    Assert.That(customerService.Retrieve(456).Name, Is.EqualTo("Joe"));
+  }
 
-	[Test]
-	public void RetrieveDifferentCustomerViaExpectationsChange()
-	{
-		this.context.Remove(this.customerExpectations);
-		this.customerExpectations = this.context.Create<ICustomerServiceCreateExpectations>();
-		this.customerExpectations.Setups.Retrieve(789).ReturnValue(new Customer("John"));
-		var customerService = this.customerExpectations.Instance();
-		Assert.That(customerService.Retrieve(789).Name, Is.EqualTo("John"));
-	}
+  [Test]
+  public void RetrieveDifferentCustomerViaExpectationsChange()
+  {
+    this.context.Remove(this.customerExpectations);
+    this.customerExpectations = this.context.Create<ICustomerServiceCreateExpectations>();
+    this.customerExpectations.Setups.Retrieve(789).ReturnValue(new Customer("John"));
+    var customerService = this.customerExpectations.Instance();
+    Assert.That(customerService.Retrieve(789).Name, Is.EqualTo("John"));
+  }
 
-	[TearDown]
-	public void TearDown() => this.context.Dispose();
+  [TearDown]
+  public void TearDown() => this.context.Dispose();
 }
 ```
 
